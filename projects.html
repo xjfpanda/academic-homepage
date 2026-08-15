@@ -1,0 +1,45 @@
+---
+layout: default
+title: Research Projects
+navbar_title: Research Projects
+---
+
+{% assign projects = site.projects | sort: "weight" %}
+
+<div class="my-3">
+    <h4 class="pt-3"><span class="lang-en"><i class="fas fa-project-diagram"></i> Research Projects</span><span class="lang-zh"><i class="fas fa-project-diagram"></i> 科研项目</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in projects %}
+            <div class="media mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="media-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <strong>
+                                <span class="lang-en">{{ item.title_en }}</span>
+                                <span class="lang-zh">{{ item.title_zh }}</span>
+                            </strong>
+                        </div>
+                        <div class="ml-2 text-nowrap">
+                            <span class="badge badge-pill badge-light small">
+                                <span class="lang-en">{{ item.role_en | default: item.role }}</span>
+                                <span class="lang-zh">{{ item.role }}</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-muted small">
+                        <span class="lang-en">{{ item.agency_en }}</span>
+                        <span class="lang-zh">{{ item.agency_zh }}</span>
+                        {% if item.grant_id %}
+                        · {{ item.grant_id }}
+                        {% endif %}
+                        {% if item.period and item.period != "" %}
+                        · <span class="lang-en">{{ item.period }}</span><span class="lang-zh">{{ item.period }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

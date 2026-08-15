@@ -1,60 +1,60 @@
 {%- assign authors = include.authors -%}
-{%- assign has_eq_contrib = false -%}
-{%- assign has_corresponding = false -%}
+{%- assign authors_zh = include.authors_zh -%}
 
+{% comment %}
+  English author list.
+  For English-language papers (no authors_zh), authors show in BOTH languages (names are universal).
+  For Chinese-language papers (has authors_zh), English authors show only in EN mode, Chinese authors show only in ZH mode.
+{% endcomment %}
+{%- if authors_zh -%}<span class="lang-en">{%- endif -%}
 {%- for _key in authors -%}
-    {%- assign last_char = _key | slice: -1, 1%}
-    {%- assign last_2chars = _key | slice: -2, 2%}
+    {%- assign last_char = _key | slice: -1, 1 -%}
+    {%- assign last_2chars = _key | slice: -2, 2 -%}
     {%- if last_2chars == "*#" or last_2chars == "#*" -%}
         {%- assign key = _key | replace: "#*", "" | replace: "*#", "" -%}
         {%- assign mark = "*<sup>#</sup>" -%}
-        {%- assign has_eq_contrib = true -%}
-        {%- assign has_corresponding = true -%}
     {%- elsif last_char == "*" -%}
         {%- assign key = _key | split: "*" | first -%}
         {%- assign mark = "*" -%}
-        {%- assign has_eq_contrib = true -%}
     {%- elsif last_char == "#" -%}
         {%- assign key = _key | split: "#" | first -%}
         {%- assign mark = '<sup>#</sup>' -%}
-        {%- assign has_corresponding = true -%}
     {%- else -%}
         {%- assign key = _key -%}
         {%- assign mark = "" -%}
     {%- endif -%}
-
     {%- assign info = site.data.authors[key] -%}
-
     {%- if info['name'] -%}
         {%- assign name = info['name'] -%}
     {%- else -%}
         {%- assign name = key -%}
     {%- endif -%}
-
     {%- if info['bold'] == true -%}
         {%- assign display_name = name | append: mark | prepend: "<strong>" | append: "</strong>" -%}
     {%- else -%}
         {%- assign display_name = name | append: mark -%}
     {%- endif -%}
-    
-    {%- if info['url'] -%}
+    {%- if info['url'] and info['url'] != "" -%}
         <a class="text-body" target="_blank" href="{{ info['url'] }}">{{ display_name }}</a>{%- if forloop.index < authors.size -%}, {% endif -%}
     {%- else -%}
-        <span class="text-body">
-            {{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}
-        </span>
+        <span class="text-body">{{ display_name }}{%- if forloop.index < authors.size -%}, {% endif -%}</span>
     {%- endif -%}
-
 {%- endfor -%}
+{%- if authors_zh -%}</span>{%- endif -%}
 
-{%- if has_eq_contrib or has_corresponding %}
-<mark>(
-    {%- if has_eq_contrib -%}
-        * <i> equal contribution</i>
+{% comment %}Chinese author list (only for Chinese-language papers){% endcomment %}
+{%- if authors_zh -%}
+<span class="lang-zh">
+{%- for _key in authors_zh -%}
+    {%- assign last_char = _key | slice: -1, 1 -%}
+    {%- if last_char == "*" -%}
+        {%- assign key = _key | split: "*" | first -%}
+        {%- assign mark = "*" -%}
+    {%- else -%}
+        {%- assign key = _key -%}
+        {%- assign mark = "" -%}
     {%- endif -%}
-    {%- if has_corresponding -%}
-        {%- if has_eq_contrib -%}, {% endif -%}
-        <sup>#</sup> <i> corresponding author</i>
-    {%- endif -%}
-)</mark>
+    <span class="text-body">{{ key }}{{ mark }}{%- if forloop.index < authors_zh.size -%}, {% endif -%}</span>
+{%- endfor -%}
+</span>
 {%- endif -%}

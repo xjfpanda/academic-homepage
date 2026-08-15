@@ -1,0 +1,92 @@
+---
+layout: default
+title: Academic Service
+navbar_title: Academic Service
+---
+
+<div class="my-3">
+
+    <!-- Academic Roles -->
+    <h4 class="pt-3"><span class="lang-en"><i class="fas fa-id-badge"></i> Academic Appointments</span><span class="lang-zh"><i class="fas fa-id-badge"></i> 学术聘用</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in site.data.service.roles %}
+            <div class="media mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="media-body">
+                    <span class="lang-en">{{ item.en }}</span>
+                    <span class="lang-zh">{{ item.zh }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Guest Editor -->
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-edit"></i> Guest Editor</span><span class="lang-zh"><i class="fas fa-edit"></i> 客座主编</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in site.data.service.guest_editor %}
+            <div class="media mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="media-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <a href="{{ item.url }}" target="_blank">
+                                <strong><span class="lang-en">{{ item.journal_en }}</span><span class="lang-zh">{{ item.journal_zh }}</span></strong>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="text-muted small">
+                        <span class="lang-en">{{ item.title_en }}</span>
+                        <span class="lang-zh">{{ item.title_zh }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Editorial Board Member -->
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-users"></i> Early Career Editorial Board Member</span><span class="lang-zh"><i class="fas fa-users"></i> 青年编委</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in site.data.service.editorial_board %}
+            <div class="media mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="media-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <a href="{{ item.url }}" target="_blank">
+                                <span class="lang-en">{{ item.journal_en }}</span>
+                                <span class="lang-zh">{{ item.journal_zh }}</span>
+                            </a>
+                        </div>
+                        <div class="ml-2 text-muted text-nowrap small">{{ item.issn }}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Peer Review -->
+    <h4 class="pt-4">
+        <span class="lang-en"><i class="fas fa-check-double"></i> Peer Review (188 reviews for 43 publications/grants)</span>
+        <span class="lang-zh"><i class="fas fa-check-double"></i> 同行评议</span>
+    </h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            <div class="row">
+                {% for item in site.data.service.peer_review.journals %}
+                <div class="col-md-6 col-lg-4 mb-2">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1 text-truncate">
+                            <a href="{{ item.url }}" target="_blank">{{ item.name }}</a>
+                        </div>
+                        <span class="badge badge-light badge-pill ml-2">{{ item.reviews }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,127 @@
+---
+layout: default
+title: Other Outputs
+navbar_title: Other Outputs
+---
+
+{% assign monograph = site.outputs | where: "type", "monograph" | sort: "weight" %}
+{% assign dataset = site.outputs | where: "type", "dataset" | sort: "weight" %}
+{% assign patent = site.outputs | where: "type", "patent" | sort: "weight" %}
+{% assign software = site.outputs | where: "type", "software" | sort: "weight" %}
+{% assign certificate = site.outputs | where: "type", "certificate" | sort: "weight" %}
+
+<div class="my-3">
+
+    <!-- Monographs -->
+    {% if monograph.size > 0 %}
+    <h4 class="pt-3"><span class="lang-en"><i class="fas fa-book"></i> Monographs</span><span class="lang-zh"><i class="fas fa-book"></i> 专著</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in monograph %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                    {% if item.details_zh %}
+                    <div class="text-muted small"><span class="lang-zh">{{ item.details_zh }}</span><span class="lang-en">{{ item.details_en }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Datasets -->
+    {% if dataset.size > 0 %}
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-database"></i> Datasets</span><span class="lang-zh"><i class="fas fa-database"></i> 数据集</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in dataset %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    {% if item.links %}
+                    {% assign first_link = item.links | first %}
+                    <a href="{{ first_link[1] }}" target="_blank"><span class="lang-zh">{{ item.title_zh }}</span><span class="lang-en">{{ item.title_en }}</span></a>
+                    {% else %}
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    {% endif %}
+                    {% if item.details_zh %}
+                    <div class="text-muted small"><span class="lang-zh">{{ item.details_zh }}</span><span class="lang-en">{{ item.details_en }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Patents -->
+    {% if patent.size > 0 %}
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-certificate"></i> Patents</span><span class="lang-zh"><i class="fas fa-certificate"></i> 发明专利</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in patent %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    {% if item.details_en or item.details_zh %}
+                    <div class="text-muted small"><span class="lang-en">{{ item.details_en }}</span><span class="lang-zh">{{ item.details_zh }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y-%m" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Software Copyrights -->
+    {% if software.size > 0 %}
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-code"></i> Software Copyrights</span><span class="lang-zh"><i class="fas fa-code"></i> 软件著作权</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in software %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    {% if item.details_en or item.details_zh %}
+                    <div class="text-muted small"><span class="lang-en">{{ item.details_en }}</span><span class="lang-zh">{{ item.details_zh }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y-%m" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Application Certificates -->
+    {% if certificate.size > 0 %}
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-check-circle"></i> Application Certificates</span><span class="lang-zh"><i class="fas fa-check-circle"></i> 应用证明</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in certificate %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    {% if item.details_zh %}
+                    <div class="text-muted small"><span class="lang-zh">{{ item.details_zh }}</span><span class="lang-en">{{ item.details_en }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+
+
+</div>

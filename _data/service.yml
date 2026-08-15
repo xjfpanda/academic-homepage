@@ -1,0 +1,222 @@
+# Academic Service data (bilingual)
+
+roles:
+- zh: "中国矿业大学（北京）校外硕导"
+  en: "External M.S. Supervisor, China University of Mining and Technology (Beijing)"
+- zh: "江苏省遥感与地理信息系统学会理事"
+  en: "Council Member, Jiangsu Society of Remote Sensing and Geographic Information Systems"
+- zh: "国际数字地球协会会员"
+  en: "Member, International Society for Digital Earth"
+- zh: "国际数字地球学会中国国家委员会青年科学家工作委员会委员"
+  en: "Member, Youth Scientists Working Committee, China National Committee of International Society for Digital Earth"
+
+guest_editor:
+- journal_zh: "The Innovation 虚拟专辑"
+  journal_en: "The Innovation Virtual Collection"
+  title_zh: "Advancing Water Environment Remote Sensing: Engineering Innovation and Multidisciplinary Integration"
+  title_en: "Advancing Water Environment Remote Sensing: Engineering Innovation and Multidisciplinary Integration"
+  url: "https://www.the-innovation.org/the-innovation-geoscience/water-environment-remote-sensing"
+- journal_zh: "Remote Sensing 专刊"
+  journal_en: "Remote Sensing Special Issue"
+  title_zh: "Global Monitoring of Inland Water Using Remote Sensing and Artificial Intelligence"
+  title_en: "Global Monitoring of Inland Water Using Remote Sensing and Artificial Intelligence"
+  url: "https://www.mdpi.com/journal/remotesensing/special_issues/40U0I00FX8"
+- journal_zh: "Remote Sensing 专刊"
+  journal_en: "Remote Sensing Special Issue"
+  title_zh: "Application of Multi-Sensor Remote Sensing to Investigate Water Energy Balance Process"
+  title_en: "Application of Multi-Sensor Remote Sensing to Investigate Water Energy Balance Process"
+  url: "https://www.mdpi.com/journal/remotesensing/special_issues/DZ2H73ZQN5"
+- journal_zh: "Water 专刊"
+  journal_en: "Water Special Issue"
+  title_zh: "AI-Driven Multi-Process Synergy in Watershed Systems: Intelligent Diagnosis for River–Lake Ecology"
+  title_en: "AI-Driven Multi-Process Synergy in Watershed Systems: Intelligent Diagnosis for River–Lake Ecology"
+  url: "https://www.mdpi.com/journal/water/special_issues/G4S1H68W4G"
+- journal_zh: "HydroResearch 专刊"
+  journal_en: "HydroResearch Special Issue"
+  title_zh: "Intelligent Sensing and Collaborative Governance of Water Systems"
+  title_en: "Intelligent Sensing and Collaborative Governance of Water Systems"
+  url: "https://www.sciencedirect.com/special-issue/332076/intelligent-sensing-and-collaborative-governance-of-water-systems"
+
+editorial_board:
+- journal_zh: "The Innovation"
+  journal_en: "The Innovation"
+  issn: "ISSN 2666-6758"
+  url: "https://www.cell.com/the-innovation/home"
+- journal_zh: "Resources, Environment and Sustainability"
+  journal_en: "Resources, Environment and Sustainability"
+  issn: "ISSN 2666-9161"
+  url: "https://www.sciencedirect.com/journal/resources-environment-and-sustainability"
+- journal_zh: "Global Environmental Science"
+  journal_en: "Global Environmental Science"
+  issn: "ISSN 2982-3358"
+  url: "https://www.sciltp.com/journals/ges"
+- journal_zh: "Eco-Environment & Health"
+  journal_en: "Eco-Environment & Health"
+  issn: "ISSN 2772-9850"
+  url: "https://www.sciencedirect.com/journal/eco-environment-and-health"
+- journal_zh: "Remote Sensing"
+  journal_en: "Remote Sensing"
+  issn: "ISSN 2072-4292"
+  url: "https://www.mdpi.com/journal/remotesensing"
+- journal_zh: "Land"
+  journal_en: "Land"
+  issn: "ISSN 2073-445X"
+  url: "https://www.mdpi.com/journal/land"
+- journal_zh: "Hydrology"
+  journal_en: "Hydrology"
+  issn: "ISSN 2306-5338"
+  url: "https://www.mdpi.com/journal/hydrology"
+- journal_zh: "盐湖研究"
+  journal_en: "Journal of Salt Lake Research"
+  issn: "ISSN 1008-858X"
+  url: "https://cdn.sciengine.com/JSLR/home"
+- journal_zh: "应用生态学报"
+  journal_en: "Chinese Journal of Applied Ecology"
+  issn: "ISSN 1001-9332"
+  url: "https://www.cjae.net/CN/1001-9332/home.shtml"
+- journal_zh: "生态学杂志"
+  journal_en: "Chinese Journal of Ecology"
+  issn: "ISSN 1000-4890"
+  url: "https://www.cje.net.cn/CN/1000-4890/home.shtml"
+- journal_zh: "福建农林大学学报（自然科学版）"
+  journal_en: "Journal of Fujian Agriculture and Forestry University (Natural Science)"
+  issn: "ISSN 1671-5470"
+  url: "https://jfafu.fafu.edu.cn/#/"
+- journal_zh: "土壤学报"
+  journal_en: "Acta Pedologica Sinica"
+  issn: "ISSN 0564-3929"
+  url: "http://pedologica.issas.ac.cn/trxb/home"
+
+peer_review:
+  total_reviews: 188
+  total_journals: 43
+  journals:
+  - name: "Agricultural Water Management"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/agricultural-water-management"
+  - name: "Agriculture"
+    reviews: 2
+    url: "https://www.mdpi.com/journal/agriculture"
+  - name: "Agronomy"
+    reviews: 2
+    url: "https://www.mdpi.com/journal/agronomy"
+  - name: "Applied Sciences"
+    reviews: 1
+    url: "https://www.mdpi.com/journal/applsci"
+  - name: "Aquaculture"
+    reviews: 2
+    url: "https://www.sciencedirect.com/journal/aquaculture"
+  - name: "Catena"
+    reviews: 2
+    url: "https://www.sciencedirect.com/journal/catena"
+  - name: "Data in Brief"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/data-in-brief"
+  - name: "Eco-Environment & Health"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/eco-environment-and-health"
+  - name: "Ecohydrology & Hydrobiology"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/ecohydrology-and-hydrobiology"
+  - name: "Ecological Indicators"
+    reviews: 18
+    url: "https://www.sciencedirect.com/journal/ecological-indicators"
+  - name: "Ecological Informatics"
+    reviews: 4
+    url: "https://www.sciencedirect.com/journal/ecological-informatics"
+  - name: "Ecotoxicology and Environmental Safety"
+    reviews: 2
+    url: "https://www.sciencedirect.com/journal/ecotoxicology-and-environmental-safety"
+  - name: "Environmental and Sustainability Indicators"
+    reviews: 2
+    url: "https://www.sciencedirect.com/journal/environmental-and-sustainability-indicators"
+  - name: "Environmental Impact Assessment Review"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/environmental-impact-assessment-review"
+  - name: "Environmental Technology & Innovation"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/environmental-technology-and-innovation"
+  - name: "Geoderma"
+    reviews: 2
+    url: "https://www.sciencedirect.com/journal/geoderma"
+  - name: "Geography and Sustainability"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/geography-and-sustainability"
+  - name: "Geomatics"
+    reviews: 1
+    url: "https://www.mdpi.com/journal/geomatics"
+  - name: "Heliyon"
+    reviews: 4
+    url: "https://www.cell.com/heliyon"
+  - name: "Hydrology"
+    reviews: 5
+    url: "https://www.mdpi.com/journal/hydrology"
+  - name: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"
+    reviews: 1
+    url: "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=4609443"
+  - name: "International Journal of Applied Earth Observation and Geoinformation"
+    reviews: 9
+    url: "https://www.sciencedirect.com/journal/international-journal-of-applied-earth-observation-and-geoinformation"
+  - name: "ISPRS International Journal of Geo-Information"
+    reviews: 1
+    url: "https://www.mdpi.com/journal/ijgi"
+  - name: "ISPRS Journal of Photogrammetry and Remote Sensing"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/isprs-journal-of-photogrammetry-and-remote-sensing"
+  - name: "Journal of Cleaner Production"
+    reviews: 3
+    url: "https://www.sciencedirect.com/journal/journal-of-cleaner-production"
+  - name: "Journal of Environmental Management"
+    reviews: 7
+    url: "https://www.sciencedirect.com/journal/journal-of-environmental-management"
+  - name: "Journal of Environmental Sciences"
+    reviews: 3
+    url: "https://www.sciencedirect.com/journal/journal-of-environmental-sciences"
+  - name: "Journal of Hazardous Materials"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/journal-of-hazardous-materials"
+  - name: "Journal of Hydrology"
+    reviews: 4
+    url: "https://www.sciencedirect.com/journal/journal-of-hydrology"
+  - name: "Journal of Hydrology: Regional Studies"
+    reviews: 9
+    url: "https://www.sciencedirect.com/journal/journal-of-hydrology-regional-studies"
+  - name: "Limnological Review"
+    reviews: 1
+    url: "https://www.mdpi.com/journal/limnolrev"
+  - name: "Marine Pollution Bulletin"
+    reviews: 1
+    url: "https://www.sciencedirect.com/journal/marine-pollution-bulletin"
+  - name: "npj Clean Water"
+    reviews: 1
+    url: "https://www.nature.com/npjcleanwater/"
+  - name: "Remote Sensing Applications: Society and Environment"
+    reviews: 9
+    url: "https://www.sciencedirect.com/journal/remote-sensing-applications-society-and-environment"
+  - name: "Remote Sensing"
+    reviews: 47
+    url: "https://www.mdpi.com/journal/remotesensing"
+  - name: "Science of Remote Sensing"
+    reviews: 7
+    url: "https://www.sciencedirect.com/journal/science-of-remote-sensing"
+  - name: "Science of the Total Environment"
+    reviews: 7
+    url: "https://www.sciencedirect.com/journal/science-of-the-total-environment"
+  - name: "Scientific Reports"
+    reviews: 1
+    url: "https://www.nature.com/srep/"
+  - name: "Sensors"
+    reviews: 1
+    url: "https://www.mdpi.com/journal/sensors"
+  - name: "Sustainability"
+    reviews: 8
+    url: "https://www.mdpi.com/journal/sustainability"
+  - name: "The Innovation Geoscience"
+    reviews: 1
+    url: "https://www.the-innovation.org/the-innovation-geoscience"
+  - name: "Water Research"
+    reviews: 9
+    url: "https://www.sciencedirect.com/journal/water-research"
+  - name: "Water"
+    reviews: 2
+    url: "https://www.mdpi.com/journal/water"

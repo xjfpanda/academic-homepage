@@ -1,0 +1,121 @@
+{% comment %}
+  Reusable widget for homepage sections.
+  Parameters:
+    include.title_en, include.title_zh - section title
+    include.items - array of items to display (max 3-4)
+    include.view_all_url - link to full page
+    include.view_all_en, include.view_all_zh - "view more" text
+    include.type - 'publication', 'project', 'output', 'activity', or 'list' (simple list)
+{% endcomment %}
+
+<div class="my-3 bg-white shadow-sm rounded-xl">
+  <h6 class="border-bottom border-gray p-3 mb-0">
+    <span class="lang-en">{{ include.title_en }}</span>
+    <span class="lang-zh">{{ include.title_zh }}</span>
+    {% if include.view_all_url %}
+    <a href="{{ include.view_all_url | relative_url }}" class="float-right small">
+      <span class="lang-en">{{ include.view_all_en | default: "View All" }} <i class="fas fa-angle-double-right"></i></span>
+      <span class="lang-zh">{{ include.view_all_zh | default: "查看全部" }} <i class="fas fa-angle-double-right"></i></span>
+    </a>
+    {% endif %}
+  </h6>
+
+  <div class="p-3 small">
+    {% if include.type == 'publication' %}
+      {% for item in include.items limit:6 %}
+      <div class="my-2">
+        <div class="d-flex">
+          <div class="flex-grow-1">
+            <strong>{{ item.title_en | default: item.title }}</strong>
+          </div>
+          <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y" }}</em></div>
+        </div>
+        <div class="text-muted">
+          <span class="lang-en"><i>{{ item.pub }}</i></span>
+          <span class="lang-zh"><i>{{ item.pub_zh | default: item.pub }}</i></span>
+          {% if item.note_en or item.note_zh %}
+          · <span class="lang-en">{{ item.note_en }}</span><span class="lang-zh">{{ item.note_zh }}</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+
+    {% elsif include.type == 'project' %}
+      {% for item in include.items limit:5 %}
+      <div class="my-2">
+        <div class="d-flex">
+          <div class="flex-grow-1">
+            <span class="lang-en">{{ item.title_en }}</span>
+            <span class="lang-zh">{{ item.title_zh }}</span>
+          </div>
+          <div class="ml-2 text-nowrap">
+            <span class="badge badge-light badge-pill small"><span class="lang-en">{{ item.role_en | default: item.role }}</span><span class="lang-zh">{{ item.role }}</span></span>
+          </div>
+        </div>
+        <div class="text-muted small">
+          <span class="lang-en">{{ item.agency_en }}</span>
+          <span class="lang-zh">{{ item.agency_zh }}</span>
+          {% if item.period and item.period != "" %}
+          · {{ item.period }}
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+
+    {% elsif include.type == 'output' %}
+      {% for item in include.items limit:5 %}
+      <div class="my-2">
+        <div class="d-flex">
+          <div class="flex-grow-1">
+            {% if item.links %}{% assign first_link = item.links | first %}<a href="{{ first_link[1] }}" target="_blank">{% endif %}
+            <span class="lang-en">{{ item.title_en }}</span>
+            <span class="lang-zh">{{ item.title_zh }}</span>
+            {% if item.links %}</a>{% endif %}
+          </div>
+          <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y" }}</em></div>
+        </div>
+        <div class="text-muted small">
+          <span class="lang-en">{{ item.type_en }}</span>
+          <span class="lang-zh">{{ item.type_zh }}</span>
+          {% if item.details_en %}
+          · <span class="lang-en">{{ item.details_en }}</span>
+          {% endif %}
+          {% if item.details_zh %}
+          · <span class="lang-zh">{{ item.details_zh }}</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+
+    {% elsif include.type == 'activity' %}
+      {% for item in include.items limit:4 %}
+      <div class="my-2">
+        <div class="d-flex">
+          <div class="flex-grow-1">
+            <span class="lang-en">{{ item.title_en }}</span>
+            <span class="lang-zh">{{ item.title_zh }}</span>
+          </div>
+          <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y-%m" }}</em></div>
+        </div>
+        {% if item.venue_en or item.venue_zh %}
+        <div class="text-muted small">
+          <span class="lang-en">{{ item.venue_en }}</span>
+          <span class="lang-zh">{{ item.venue_zh }}</span>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+    {% else %}
+      {% for item in include.items limit:4 %}
+      <div class="my-2">
+        <span class="lang-en">{{ item.en }}</span>
+        <span class="lang-zh">{{ item.zh }}</span>
+        {% if item.date %}
+        <span class="text-muted float-right"><em>{{ item.date }}</em></span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>

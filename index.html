@@ -1,6 +1,6 @@
 ---
 layout: default
-title : Homepage
+title: Homepage
 navbar_title: Home
 ---
 
@@ -11,29 +11,93 @@ navbar_title: Home
     <div class="col-lg-9 col-md-8">
 
         {% include widgets/profile_card_bio_only.html %}
+        {% include widgets/experience_card.html %}
 
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
+        <!-- First/Corresponding Author Publications (5 selected) -->
+        {% assign first_pubs = site.publications | where_exp: "item", "item.type == 'first_author' or item.type == 'corresponding'" | sort: "weight" %}
+        {% include widgets/home_section.html
+            title_en="<i class='fas fa-star'></i> Selected Publications"
+            title_zh="<i class='fas fa-star'></i> 代表性论文"
+            items=first_pubs
+            type="publication"
+            view_all_url="/publications"
+            view_all_en="View All Publications"
+            view_all_zh="查看全部论文"
+        %}
 
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
+        <!-- Research Projects (5 selected) -->
+        {% assign featured_projects = site.projects | where_exp: "item", "item.grant_id == '42201400' or item.grant_id == 'JSSCBS20221731' or item.grant_id == 'BK20221158' or item.grant_id == 'CBAS2022DF014' or item.grant_id == '2021CZEPK03'" | sort: "weight" %}
+        {% include widgets/home_section.html
+            title_en="<i class='fas fa-project-diagram'></i> Research Projects"
+            title_zh="<i class='fas fa-project-diagram'></i> 主持/参与项目"
+            items=featured_projects
+            type="project"
+            view_all_url="/projects"
+            view_all_en="View All Projects"
+            view_all_zh="查看全部项目"
+        %}
 
-        {% if site.data.display.homepage.show_news %}
+        <!-- Academic Service -->
+        <div class="my-3 bg-white shadow-sm rounded-xl">
+            <h6 class="border-bottom border-gray p-3 mb-0">
+                <span class="lang-en"><i class="fas fa-handshake"></i> Academic Service</span>
+                <span class="lang-zh"><i class="fas fa-handshake"></i> 学术服务</span>
+                <a href="{{ 'service' | relative_url }}" class="float-right small">
+                    <span class="lang-en">View All <i class="fas fa-angle-double-right"></i></span>
+                    <span class="lang-zh">查看全部 <i class="fas fa-angle-double-right"></i></span>
+                </a>
+            </h6>
+            <div class="p-3 small">
+                <div class="lang-en">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><strong>Academic Appointments:</strong> External M.S. Supervisor at China University of Mining and Technology (Beijing); Council Member of Jiangsu Society of Remote Sensing and Geographic Information Systems; Member of International Society for Digital Earth</li>
+                        <li class="mb-2"><strong>Editorial Board:</strong> Early Career Editorial Board Member of <em>The Innovation</em>, <em>Resources, Environment and Sustainability</em>, <em>Global Environmental Science</em>, <em>Acta Pedologica Sinica</em>, and 10+ journals</li>
+                        <li class="mb-2"><strong>Guest Editor:</strong> Guest Editor for special issues in <em>The Innovation Geoscience</em>, <em>HydroResearch</em>, <em>Remote Sensing</em>, <em>Water</em>, etc.</li>
+                        <li><strong>Peer Review:</strong> Reviewer for <em>npj Clean Water</em>, <em>Water Research</em>, <em>Journal of Hazardous Materials</em>, <em>Geoderma</em>, <em>Journal of Remote Sensing</em>, <em>JAG</em>, etc.</li>
+                    </ul>
+                </div>
+                <div class="lang-zh">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><strong>学术聘用：</strong>中国矿业大学（北京）校外硕导、江苏省遥感与地理信息系统学会理事、国际数字地球协会会员</li>
+                        <li class="mb-2"><strong>青年编委：</strong>The Innovation、Resources, Environment and Sustainability、Global Environmental Science、土壤学报等10余个杂志</li>
+                        <li class="mb-2"><strong>客座编辑：</strong>The Innovation Geoscience、HydroResearch、Remote Sensing、Water等杂志专刊</li>
+                        <li><strong>同行评议：</strong>npj Clean Water、Water Research、Journal of Hazardous Materials、Geoderma、Journal of Remote Sensing、JAG等杂志专刊</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Outputs (selected) -->
+        {% assign all_outputs = site.outputs | where_exp: "item", "item.homepage_order" | sort: "homepage_order" %}
+        {% include widgets/home_section.html
+            title_en="<i class='fas fa-box-open'></i> Other Outputs"
+            title_zh="<i class='fas fa-box-open'></i> 其他产出（专著/数据集/专利/软著/应用证明）"
+            items=all_outputs
+            type="output"
+            view_all_url="/outputs"
+            view_all_en="View All Outputs"
+            view_all_zh="查看全部产出"
+        %}
+
+        <!-- Awards & Conferences -->
+        {% assign awards = site.activities | where: "type", "award" | sort: "date" | reverse %}
+        {% assign conferences = site.activities | where: "type", "conference" | sort: "date" | reverse %}
+        {% assign all_activities = awards | concat: conferences | sort: "date" | reverse %}
+        {% include widgets/home_section.html
+            title_en="<i class='fas fa-trophy'></i> Awards & Conferences"
+            title_zh="<i class='fas fa-trophy'></i> 获奖 & 学术会议"
+            items=all_activities
+            type="activity"
+            view_all_url="/activities"
+            view_all_en="View All Activities"
+            view_all_zh="查看全部活动"
+        %}
+
+        <!-- News -->
         {% assign count_news = site.news | size %}
         {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
+        {% include widgets/news_card.html limit=5 %}
         {% endif %}
 
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
     </div>
 </div>

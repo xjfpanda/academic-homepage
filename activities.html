@@ -1,0 +1,55 @@
+---
+layout: default
+title: Academic Activities
+navbar_title: Academic Activities
+---
+
+{% assign awards = site.activities | where: "type", "award" | sort: "weight" %}
+{% assign conferences = site.activities | where: "type", "conference" | sort: "weight" %}
+
+<div class="my-3">
+
+    <!-- Awards -->
+    <h4 class="pt-3"><span class="lang-en"><i class="fas fa-trophy"></i> Honors & Awards</span><span class="lang-zh"><i class="fas fa-trophy"></i> 获奖荣誉</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in awards %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                    {% if item.venue_zh %}
+                    <div class="text-muted small"><span class="lang-zh">{{ item.venue_zh }}</span><span class="lang-en">{{ item.venue_en }}</span></div>
+                    {% endif %}
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y-%m" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Conferences -->
+    <h4 class="pt-4"><span class="lang-en"><i class="fas fa-microphone"></i> Conferences</span><span class="lang-zh"><i class="fas fa-microphone"></i> 学术会议</span></h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in conferences %}
+            <div class="mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="d-flex">
+                    <div class="flex-grow-1">
+                        <span class="lang-en">{{ item.title_en }}</span>
+                        <span class="lang-zh">{{ item.title_zh }}</span>
+                        {% if item.role_zh %}
+                        <span class="badge badge-light badge-pill small ml-1"><span class="lang-en">{{ item.role_en }}</span><span class="lang-zh">{{ item.role_zh }}</span></span>
+                        {% endif %}
+                    </div>
+                    <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%Y-%m" }}</em></div>
+                </div>
+                {% if item.venue_zh %}
+                <div class="text-muted small"><span class="lang-en">{{ item.venue_en }}</span><span class="lang-zh">{{ item.venue_zh }}</span></div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>

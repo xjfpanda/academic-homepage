@@ -1,0 +1,26 @@
+---
+layout: default
+title: News & Media
+navbar_title: News & Media
+---
+
+{% assign news_by_year = site.news | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" -%}
+
+<div class="my-3">
+    {% for year in news_by_year %}
+    <h4 class="pt-3" id="year-{{ year.name }}">{{ year.name }}</h4>
+    <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+        <div class="p-3">
+            {% for item in year.items %}
+            <div class="d-flex mb-2 pb-2 {% unless forloop.last %}border-bottom{% endunless %}">
+                <div class="flex-grow-1">
+                    <span class="lang-en">{{ item.title_en }}</span>
+                    <span class="lang-zh">{{ item.title_zh }}</span>
+                </div>
+                <div class="ml-2 text-muted text-nowrap"><em>{{ item.date | date: "%b %d" }}</em></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>

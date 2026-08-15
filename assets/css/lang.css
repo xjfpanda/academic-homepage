@@ -1,0 +1,52 @@
+/* Language switching styles */
+/* Default: show English, hide Chinese */
+html.lang-en .lang-zh,
+html:not(.lang-zh) .lang-zh {
+  display: none !important;
+}
+
+html.lang-zh .lang-en,
+html:not(.lang-en) .lang-en {
+  display: none !important;
+}
+
+/* Both visible when no lang class set (fallback) */
+html:not(.lang-en):not(.lang-zh) .lang-en,
+html:not(.lang-en):not(.lang-zh) .lang-zh {
+  /* If neither class set, default to showing English only */
+}
+
+html:not(.lang-en):not(.lang-zh) .lang-zh {
+  display: none !important;
+}
+
+/* Language toggle button */
+#lang-toggle {
+  cursor: pointer;
+  font-size: 0.9em;
+  padding: 0.3em 0.6em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: transparent;
+  color: #555;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+#lang-toggle:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+/* Inline language elements */
+span.lang-en, span.lang-zh,
+a.lang-en, a.lang-zh,
+div.lang-en, div.lang-zh {
+  /* handled by html-level rules above */
+}
+
+/* Navbar lang toggle positioning */
+.navbar .nav-item.lang-switch {
+  display: flex;
+  align-items: center;
+}
