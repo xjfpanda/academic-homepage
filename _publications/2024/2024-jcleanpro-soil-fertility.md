@@ -1,5 +1,6 @@
 ---
 weight: 4
+homepage_order: 4
 title_en: "Response of soil fertility to soil erosion on a regional scale: A case study of Northeast China"
 title_zh: "区域尺度土壤肥力对土壤侵蚀的响应：以中国东北为例"
 date: 2024-01-10 00:01:00 +0800

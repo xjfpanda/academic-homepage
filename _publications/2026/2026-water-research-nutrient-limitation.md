@@ -1,5 +1,6 @@
 ---
 weight: 1
+homepage_order: 1
 title_en: "Nutrient limitation in lakes: remote sensing insights into spatiotemporal dynamics of nitrogen-to-phosphorus ratios and their effects on phytoplankton"
 title_zh: "湖泊营养限制：氮磷比时空动态遥感洞察及其对浮游植物的影响"
 date: 2026-01-05 00:01:00 +0800

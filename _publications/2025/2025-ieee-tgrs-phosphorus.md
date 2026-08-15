@@ -1,5 +1,6 @@
 ---
 weight: 2
+homepage_order: 2
 title_en: "Remote sensing observations of phosphorus in eutrophic lakes: from concentration to storage"
 title_zh: "富营养化湖泊磷的遥感观测：从浓度到储量"
 date: 2025-03-15 00:01:00 +0800

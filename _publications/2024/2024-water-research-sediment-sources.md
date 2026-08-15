@@ -1,5 +1,6 @@
 ---
 weight: 3
+homepage_order: 3
 title_en: "Tracing sediment sources in a plain river network area by using optimized experimental design and reflectance spectroscopy"
 title_zh: "基于优化实验设计和反射光谱的平原河网区泥沙溯源"
 date: 2024-02-15 00:01:00 +0800

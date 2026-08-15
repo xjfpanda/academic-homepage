@@ -14,7 +14,7 @@ navbar_title: Home
         {% include widgets/experience_card.html %}
 
         <!-- First/Corresponding Author Publications (5 selected) -->
-        {% assign first_pubs = site.publications | where_exp: "item", "item.type == 'first_author' or item.type == 'corresponding'" | sort: "weight" %}
+        {% assign first_pubs = site.publications | where_exp: "item", "item.homepage_order" | sort: "homepage_order" %}
         {% include widgets/home_section.html
             title_en="<i class='fas fa-star'></i> Selected Publications"
             title_zh="<i class='fas fa-star'></i> 代表性论文"

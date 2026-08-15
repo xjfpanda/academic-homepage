@@ -1,5 +1,6 @@
 ---
 weight: 6
+homepage_order: 5
 title_en: "Development of remote sensing algorithm for total phosphorus concentration in eutrophic lakes: Conventional or machine learning?"
 title_zh: "富营养化湖泊总磷浓度遥感算法开发：传统方法还是机器学习？"
 date: 2022-05-15 00:01:00 +0800
