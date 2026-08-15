@@ -28,7 +28,7 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
       - name: Build with Jekyll
-        run: bundle exec jekyll build
+        run: bundle exec jekyll build --baseurl "/academic-homepage"
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
