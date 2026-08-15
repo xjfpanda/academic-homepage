@@ -4,8 +4,8 @@ title: Academic Activities
 navbar_title: Academic Activities
 ---
 
-{% assign awards = site.activities | where: "type", "award" | sort: "weight" %}
-{% assign conferences = site.activities | where: "type", "conference" | sort: "weight" %}
+{% assign awards = site.activities | where: "type", "award" | sort: "date" | reverse %}
+{% assign conferences = site.activities | where: "type", "conference" | sort: "date" | reverse %}
 
 <div class="my-3">
 
