@@ -1,7 +1,7 @@
 ---
 weight: 7
-title_en: "Special Award of President of CAS Nanjing Branch (1/1)"
-title_zh: "中国科学院南京分院院长特别奖（1/1）"
+title_en: "Special Award of President of CAS Nanjing Branch"
+title_zh: "中国科学院南京分院院长特别奖"
 date: 2021-07-01 00:01:00 +0800
 type: "award"
 type_en: "Award"

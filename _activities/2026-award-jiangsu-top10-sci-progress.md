@@ -1,7 +1,7 @@
 ---
 weight: 15
-title_en: "2025 Jiangsu Top 10 Scientific Advances (3/7)"
-title_zh: "2025年度江苏省行业领域十大科技进展（3/7）"
+title_en: "2025 Jiangsu Top 10 Scientific Advances"
+title_zh: "2025年度江苏省行业领域十大科技进展"
 date: 2026-05-01 00:01:00 +0800
 type: "award"
 type_en: "Award"

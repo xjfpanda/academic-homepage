@@ -1,7 +1,7 @@
 ---
 weight: 12
-title_en: "4th Outstanding Shared Open Remote Sensing Dataset (1/6)"
-title_zh: "第四届优秀共享开放遥感数据集（1/6）"
+title_en: "4th Outstanding Shared Open Remote Sensing Dataset"
+title_zh: "第四届优秀共享开放遥感数据集"
 date: 2025-06-01 00:01:00 +0800
 type: "award"
 type_en: "Award"
